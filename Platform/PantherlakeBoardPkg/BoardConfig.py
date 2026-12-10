@@ -24,7 +24,7 @@ class Board(BaseBoard):
 
         self.VERINFO_IMAGE_ID     = 'SBL_PTL'
         self.VERINFO_PROJ_MAJOR_VER = 1
-        self.VERINFO_PROJ_MINOR_VER = 4
+        self.VERINFO_PROJ_MINOR_VER = 5
         self.VERINFO_SVN            = 1
         self.VERINFO_BUILD_DATE     = time.strftime("%m/%d/%Y")
 
@@ -208,7 +208,7 @@ class Board(BaseBoard):
         # TCC on PTL doesn't introduce any build changes except a small amount of init code.
         # It's fine to always leave this enabled. The TCC feature can be enabled in the SBL Config.
         # Disabling this will very slightly reduce the FspUpdUpdateLib size
-        self.ENABLE_TCC = 1
+        self.ENABLE_TCC = 0
 
         if self.FUSA_SUPPORT:
             self.LOADER_RSVD_MEM_SIZE += 0x8800000 # reserve 136MB for CrashLog use if enabled, can be reduced if needed

@@ -735,6 +735,9 @@ UpdateFspConfig (
   }
 
   // MISC
+  //FspsConfig->PchPmVrAlert = 0x1;
+  FspsConfig->ForcePrDemotion = 0x0;
+  FspsConfig->VrAlertDemotion = 0x0;
   FspsConfig->PchFivrExtV1p05RailVoltage = 0x0;
   FspsConfig->PchFivrExtVnnRailVoltage = 0x0;
   FspsConfig->PchFivrExtVnnRailSxVoltage = 0x0;

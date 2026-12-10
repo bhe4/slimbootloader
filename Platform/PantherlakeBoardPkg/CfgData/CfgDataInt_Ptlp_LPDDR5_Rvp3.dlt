@@ -15,7 +15,7 @@
 PLATFORMID_CFG_DATA.PlatformId                  | 0x3
 PLAT_NAME_CFG_DATA.PlatformName                 | 'PtlpHY'
 GEN_CFG_DATA.PayloadId                          | 'UEFI'
-GEN_CFG_DATA.VbtImageId                         | 1
+GEN_CFG_DATA.VbtImageId                         | 2
 GEN_CFG_DATA.BootToShell                        | 0
 
 # FIPS mode enablement feature
@@ -58,14 +58,23 @@ MEMORY_CFG_DATA.UserBd                          | 0
 MEMORY_CFG_DATA.ActiveCoreCount                 | 0xFF
 MEMORY_CFG_DATA.ActiveSmallCoreCount            | 0xFF
 MEMORY_CFG_DATA.PcieClkSrcUsage                 | { 0xFF, 0x8, 0x0, 0x70, 0xFF, 0x2, 0x4, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF}
-MEMORY_CFG_DATA.DqMapCpu2DramMc0Ch0             | {10, 8, 11, 9, 15, 12, 14, 13, 6, 7, 5, 4, 3, 1, 0, 2}
-MEMORY_CFG_DATA.DqMapCpu2DramMc0Ch1             | {1, 0, 3, 2, 7, 6, 5, 4, 14, 13, 12, 15, 11, 9, 8, 10}
-MEMORY_CFG_DATA.DqMapCpu2DramMc0Ch2             | {13, 14, 12, 15, 8, 10, 9, 11, 6, 7, 5, 4, 1, 3, 2, 0}
-MEMORY_CFG_DATA.DqMapCpu2DramMc0Ch3             | {6, 5, 7, 4, 3, 2, 0, 1, 14, 13, 12, 15, 11, 9, 8, 10}
-MEMORY_CFG_DATA.DqMapCpu2DramMc1Ch0             | {10, 8, 9, 11, 13, 12, 14, 15, 1, 3, 0, 2, 4, 7, 5, 6}
-MEMORY_CFG_DATA.DqMapCpu2DramMc1Ch1             | {1, 0, 2, 3, 7, 6, 5, 4, 10, 8, 11, 9, 13, 12, 14, 15}
-MEMORY_CFG_DATA.DqMapCpu2DramMc1Ch2             | {10, 8, 11, 9, 13, 12, 14, 15, 6, 5, 7, 4, 0, 1, 2, 3}
-MEMORY_CFG_DATA.DqMapCpu2DramMc1Ch3             | {1, 0, 2, 3, 7, 4, 6, 5, 14, 13, 15, 12, 10, 11, 9, 8}
+MEMORY_CFG_DATA.DqMapCpu2DramMc0Ch0             | {1, 3, 0, 2, 4, 5, 6, 7, 13, 12, 14, 15, 10, 11, 9, 8}
+MEMORY_CFG_DATA.DqMapCpu2DramMc0Ch1             | {9, 10, 8, 11, 12, 15, 14, 13, 7, 6, 5, 4, 0, 3, 1, 2}
+MEMORY_CFG_DATA.DqMapCpu2DramMc0Ch2             | {0, 3, 1, 2, 7, 6, 4, 5, 13, 12, 14, 15, 8, 10, 11, 9}
+MEMORY_CFG_DATA.DqMapCpu2DramMc0Ch3             | {15, 14, 12, 13, 8, 11, 10, 9, 5, 6, 7, 4, 2, 3, 1, 0}
+MEMORY_CFG_DATA.DqMapCpu2DramMc1Ch0             | {1, 3, 0, 2, 5, 7, 6, 4, 13, 14, 12, 15, 8, 10, 9, 11}
+MEMORY_CFG_DATA.DqMapCpu2DramMc1Ch1             | {8, 9, 11, 10, 12, 13, 14, 15, 3, 1, 2, 0, 5, 4, 7, 6}
+MEMORY_CFG_DATA.DqMapCpu2DramMc1Ch2             | {1, 3, 0, 2, 6, 7, 5, 4, 13, 12, 11, 14, 8, 15, 9, 10}
+MEMORY_CFG_DATA.DqMapCpu2DramMc1Ch3             | {10, 9, 11, 8, 13, 12, 15, 14, 6, 7, 5, 4, 0, 3, 1, 2}
+MEMORY_CFG_DATA.DqsMapCpu2DramMc0Ch0            | {0, 1}
+MEMORY_CFG_DATA.DqsMapCpu2DramMc0Ch1            | {1, 0}
+MEMORY_CFG_DATA.DqsMapCpu2DramMc0Ch2            | {0, 1}
+MEMORY_CFG_DATA.DqsMapCpu2DramMc0Ch3            | {1, 0}
+MEMORY_CFG_DATA.DqsMapCpu2DramMc1Ch0            | {0, 1}
+MEMORY_CFG_DATA.DqsMapCpu2DramMc1Ch1            | {1, 0}
+MEMORY_CFG_DATA.DqsMapCpu2DramMc1Ch2            | {0, 1}
+MEMORY_CFG_DATA.DqsMapCpu2DramMc1Ch3            | {1, 0}
+
 MEMORY_CFG_DATA.SaGv                            | 1
 MEMORY_CFG_DATA.PchHdaAudioLinkDmicEnable       | {0x0, 0x0}
 MEMORY_CFG_DATA.PchHdaAudioLinkSndwEnable       | {0x0, 0x0, 0x0, 0x0, 0x0}
@@ -76,8 +85,8 @@ MEMORY_CFG_DATA.Disable2CycleBypass             | 0
 MEMORY_CFG_DATA.FClkFrequency                   | 0
 MEMORY_CFG_DATA.TcssPort0                       | 0
 MEMORY_CFG_DATA.TcssPort1                       | 0x01
-MEMORY_CFG_DATA.TcssPort2                       | 0x7
-MEMORY_CFG_DATA.TcssPort3                       | 0x7
+MEMORY_CFG_DATA.TcssPort2                       | 0
+MEMORY_CFG_DATA.TcssPort3                       | 0
 
 #FSPS UPD
 SILICON_CFG_DATA.PcieRpL1Substates              | {0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x3, 0x3, 0x3, 0x3, 0x3, 0x3, 0x3, 0x3, 0x3, 0x3, 0x3, 0x3, 0x3, 0x3, 0x3, 0x3}

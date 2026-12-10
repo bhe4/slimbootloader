@@ -395,7 +395,9 @@ GetBoardId (
   //
   *PlatformId = PLATFORM_ID_UNKNOWN_RVP;
 
-  GetBoardIdFromEC(&BoardID);
+  //GetBoardIdFromEC(&BoardID);
+  //fix BoardId to 0x03 for HY PTL 
+  BoardID = 0x03;
   if (BoardID == 0xFF){
     //EC is not detected (timeout)
     GetBoardIdFromSmbus(PlatformId);

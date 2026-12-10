@@ -62,6 +62,9 @@ FSPT_UPD TempRamInitParams = {
   .FsptConfig = {
     .PcdLpssUartDebugEnable = 1,
     .PcdDebugInterfaceFlags = BIT4 | BIT1,
+  #ifndef MDEPKG_NDEBUG
+    .PcdSerialDebugLevel    = 3,
+  #endif
     .PcdLpssUartNumber      = FixedPcdGet32 (PcdDebugPortNumber),
     .PcdLpssUartMode        = 3,
     .PcdLpssUartPowerGating = 2,

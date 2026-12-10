@@ -292,7 +292,7 @@ class Board(BaseBoard):
         #   the ImageId field in the VBT container.
         # VbtFileName is the VBT file name. It needs to be located under platform
         #   VbtBin folder.
-        self._MULTI_VBT_FILE      = {1:'Vbt.dat', 2:'VbtTc3Hdmi.dat', 3: 'VbtRobinson.dat'}
+        self._MULTI_VBT_FILE      = {1:'Vbt.dat', 2:'VbtTc2Hdmi.dat', 3: 'VbtRobinson.dat'}
 
         self.CFG_DATABASE_SIZE    = self.CFGDATA_SIZE
         self._generated_cfg_file_prefix = 'Autogen_'

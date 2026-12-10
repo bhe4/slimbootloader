@@ -345,11 +345,9 @@ def get_xml_change_list (platform, plt_params_list):
             ('./NetworkingConnectivity/WirelessLanConfiguration/MeClinkEnable',               'No'),
             ('./CpuStraps/CpuStraps/IaVrOffsetVid',                                           'Yes'),
             ('./CpuStraps/CpuStraps/PlatformImonDisable',                                     'Enabled'),
-            ('./FlexIO/Type-CSubsystemConfiguration/TboltPort34Retimer',                      'Ports 3 and 4 Retimer Enabled'),
-            ('./FlexIO/Type-CSubsystemConfiguration/TypeCPort4Config',                        'USB4 40G'),
             ('./Icc/SocClkOutCfg/BUFF_EN_SRC4',                                               'disable'),
             ('./Icc/SocClkOutCfg/BUFF_EN_SRC7',                                               'enable'),
-            ('./FlexIO/PciePortConfiguration/PCIeController1Config',                          '1x2, 2x1 Lane Reversed'),
+            ('./FlexIO/PciePortConfiguration/PCIeController1Config',                          '4x1'),
             ('./InternalPchBuses/PchTimerConfiguration/tPch45TimingConfig',                   '100ms'),
             ('./InternalPchBuses/SmbusSmlinkConfiguration/SLink0Enable',                      'No'),
             ('./InternalPchBuses/SmbusSmlinkConfiguration/SLink1Enable',                      'No'),
@@ -381,9 +379,14 @@ def get_xml_change_list (platform, plt_params_list):
             ('./FlexIO/PowerDelivery_PdControllerConfiguration/Pd4PortOwner',                 'PCD'),
             ('./FlexIO/PowerDelivery_PdControllerConfiguration/CheckPdReady',                 'No'),
             ('./FlexIO/PowerDelivery_PdControllerConfiguration/PdMode',                       'PMC / eSPI'),
+            ('./FlexIO/Usb2PortConfiguration/USB2Prt1ConTypeSel',                             'Type A / Type C'),
+            ('./FlexIO/Usb2PortConfiguration/USB2Prt2ConTypeSel',                             'Type A / Type C'),
+            ('./FlexIO/Usb2PortConfiguration/USB2Prt3ConTypeSel',                             'Type A / Type C'),
+            ('./FlexIO/Usb2PortConfiguration/USB2Prt4ConTypeSel',                             'Type A / Type C'),
             ('./BrandIdentityAndEntitlements/EntitlementsConfiguration/IcpsEntitlementUI',    'None'),
             ('./PSRConfiguration/PSRConfiguration/PSRSupported',                              'No'),
             ('./BrandIdentityAndEntitlements/BrandConfiguration/PlatformBrandIdentity',       'Intel(R) Based PC'),
+            ('./Dnx/OEMandPlatformIDs/DnxEnabled',                                            'No'),
 
         ])
 

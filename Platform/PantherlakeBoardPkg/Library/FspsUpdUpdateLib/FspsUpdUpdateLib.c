@@ -680,6 +680,12 @@ UpdateFspConfig (
     FspsUpd->FspsConfig.PchSbAccessUnlock          = FALSE;
     FspsUpd->FspsConfig.RtcBiosInterfaceLock       = TRUE;
   }
+  
+  DEBUG ((DEBUG_INFO, "unlock Bios setting for fpt -f flash update.\n"));
+  FspsUpd->FspsConfig.SiSkipBiosDoneWhenFwUpdate = TRUE;
+  FspsUpd->FspsConfig.PchLockDownBiosInterface   = FALSE;
+  FspsUpd->FspsConfig.PchSbAccessUnlock          = TRUE;
+  FspsUpd->FspsConfig.RtcBiosInterfaceLock       = FALSE;
 
   FspsConfig->AmtEnabled = 0;
 
@@ -825,6 +831,8 @@ UpdateFspConfig (
   FspsConfig->PmcV1p05PhyExtFetControlEn      = 0x1;
 
   FspsConfig->VmdEnable = 0;
+  FspsConfig->SerialIoLpssSpiMode[0] = 0x1;
+  FspsConfig->SerialIoLpssSpiMode[1] = 0x1;
 
   if (FeaturePcdGet (PcdEnablePciePm)) {
     StoreRpConfig (FspsConfig);

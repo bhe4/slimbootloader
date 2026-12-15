@@ -10,6 +10,7 @@
 #endif
 
 #include <Ucsi.h>
+#include <PlatformBoardId.h>
 
 DefinitionBlock (
   "Ucsi.aml",
@@ -25,6 +26,7 @@ DefinitionBlock (
   External (\_SB.PARENT_OF_LPCB.LPCB.H_EC.WOPM, MethodObj)
 
   External (XDCE)
+  External (PBID, FieldUnitObj)
   External (USTC)
   External (UCMS)
   External (UDRS)
@@ -191,6 +193,9 @@ DefinitionBlock (
 
       Method (_STA,0)
       {
+        If (LEqual (PBID, PLATFORM_ID_PTL_UH_LP5X_T4_RVP)) {
+          Return (Zero)
+        }
         If (LAnd (LEqual (USTC, 1), LNotEqual (TCCM, 0))) // Check if USB Type C is supported
         {
           If (LOr (LEqual (UCMS, 1), LEqual (UCMS, 2)))   // Check if UCSI is supported

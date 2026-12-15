@@ -86,10 +86,16 @@ MEMORY_CFG_DATA.Lp5CccConfig                    | 0xFF
 MEMORY_CFG_DATA.Lp5SplitACTEnable               | 0
 MEMORY_CFG_DATA.Disable2CycleBypass             | 0
 MEMORY_CFG_DATA.FClkFrequency                   | 0
-MEMORY_CFG_DATA.TcssPort0                       | 0
+MEMORY_CFG_DATA.TcssPort0                       | 0x02
 MEMORY_CFG_DATA.TcssPort1                       | 0x01
 MEMORY_CFG_DATA.TcssPort2                       | 0
 MEMORY_CFG_DATA.TcssPort3                       | 0
+MEMORY_CFG_DATA.TcssXhciEn                      | 0x0
+MEMORY_CFG_DATA.TcssPlatConf                    | 0x0
+MEMORY_CFG_DATA.PchIshEnable                    | 0
+
+
+
 
 #FSPS UPD
 SILICON_CFG_DATA.PcieRpL1Substates              | {0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x3, 0x3, 0x3, 0x3, 0x3, 0x3, 0x3, 0x3, 0x3, 0x3, 0x3, 0x3, 0x3, 0x3, 0x3, 0x3}
@@ -136,6 +142,15 @@ POWER_CFG_DATA.PkgCStateDemotion                | 1
 POWER_CFG_DATA.PkgCStateUnDemotion              | 1
 POWER_CFG_DATA.BootMaxFrequency                 | 1
 POWER_CFG_DATA.TdcEnable                        | {0x01, 0x01, 0x01, 0x01, 0x00, 0x00}
+
+#Set PL1 to 25W/25000mW = 200 * 125mW (in 125 milliwatt unit)
+#Set PL2 to 55W/55000mW = 440 * 125mW (in 125 milliwatt unit)
+#Set PL4 to 165W/165000mW = 1320 * 125mW (in 125 milliwatt unit)
+POWER_CFG_DATA.PowerLimit1                      | 200
+#POWER_CFG_DATA.PowerLimit2                      | 440
+#POWER_CFG_DATA.PowerLimit4                      | 1320
+
+
 
 GPIO_CFG_DATA.GpioPinConfig0_GPP_A08 | 0x0500E5A1
 GPIO_CFG_DATA.GpioPinConfig1_GPP_A08 | 0x02280000

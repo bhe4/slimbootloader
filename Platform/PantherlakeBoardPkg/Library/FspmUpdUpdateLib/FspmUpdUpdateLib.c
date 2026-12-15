@@ -320,21 +320,20 @@ UpdateFspConfig (
 
 
   // Hd Audio
-  if (MemCfgData->PchHdaEnable) {
-    Fspmcfg->PchHdaEnable                      = MemCfgData->PchHdaEnable;
-    Fspmcfg->PchHdaDspEnable                   = MemCfgData->PchHdaDspEnable;
-    Fspmcfg->PchHdaAudioLinkHdaEnable          = MemCfgData->PchHdaAudioLinkHdaEnable;
-    Fspmcfg->PchHdaIDispLinkTmode              = MemCfgData->PchHdaIDispLinkTmode;
-    Fspmcfg->PchHdaIDispLinkFrequency          = MemCfgData->PchHdaIDispLinkFrequency;
-    Fspmcfg->PchHdaIDispCodecDisconnect        = MemCfgData->PchHdaIDispCodecDisconnect;
-    CopyMem (Fspmcfg->PchHdaAudioLinkDmicEnable, MemCfgData->PchHdaAudioLinkDmicEnable, sizeof(MemCfgData->PchHdaAudioLinkDmicEnable));
-    CopyMem (Fspmcfg->PchHdaAudioLinkSndwEnable, MemCfgData->PchHdaAudioLinkSndwEnable, sizeof(MemCfgData->PchHdaAudioLinkSndwEnable));
-    CopyMem (Fspmcfg->PchHdaAudioLinkDmicClockSelect, MemCfgData->PchHdaAudioLinkDmicClockSelect, sizeof(MemCfgData->PchHdaAudioLinkDmicClockSelect));
-    Fspmcfg->PchHdaAudioLinkMultilaneData1PinMux[1]  = 0;
-    Fspmcfg->PchHdAudioSndwMultilaneSndwInterface[0] = 2;
-    Fspmcfg->PchHdAudioSndwMultilaneSndwInterface[1] = 3;
-    Fspmcfg->PchHdaSubSystemIds                = MemCfgData->PchHdaSubSystemIds;
-  }
+  Fspmcfg->PchHdaEnable                      = MemCfgData->PchHdaEnable;
+  Fspmcfg->PchHdaDspEnable                   = MemCfgData->PchHdaDspEnable;
+  Fspmcfg->PchHdaAudioLinkHdaEnable          = MemCfgData->PchHdaAudioLinkHdaEnable;
+  Fspmcfg->PchHdaIDispLinkTmode              = MemCfgData->PchHdaIDispLinkTmode;
+  Fspmcfg->PchHdaIDispLinkFrequency          = MemCfgData->PchHdaIDispLinkFrequency;
+  Fspmcfg->PchHdaIDispCodecDisconnect        = MemCfgData->PchHdaIDispCodecDisconnect;
+  CopyMem (Fspmcfg->PchHdaAudioLinkDmicEnable, MemCfgData->PchHdaAudioLinkDmicEnable, sizeof(MemCfgData->PchHdaAudioLinkDmicEnable));
+  CopyMem (Fspmcfg->PchHdaAudioLinkSndwEnable, MemCfgData->PchHdaAudioLinkSndwEnable, sizeof(MemCfgData->PchHdaAudioLinkSndwEnable));
+  CopyMem (Fspmcfg->PchHdaAudioLinkDmicClockSelect, MemCfgData->PchHdaAudioLinkDmicClockSelect, sizeof(MemCfgData->PchHdaAudioLinkDmicClockSelect));
+  Fspmcfg->PchHdaAudioLinkMultilaneData1PinMux[1]  = 0;
+  Fspmcfg->PchHdAudioSndwMultilaneSndwInterface[0] = 2;
+  Fspmcfg->PchHdAudioSndwMultilaneSndwInterface[1] = 3;
+  Fspmcfg->PchHdaSubSystemIds                = MemCfgData->PchHdaSubSystemIds;
+  
 
   Fspmcfg->SkipMbpHob = 0;
 
@@ -519,6 +518,12 @@ UpdateFspConfig (
     Fspmcfg->PsysOffset                    = PowerCfgData->PsysOffset;
     Fspmcfg->AcousticNoiseMitigation       = PowerCfgData->AcousticNoiseMitigation;
     Fspmcfg->BootMaxFrequency              = PowerCfgData->BootMaxFrequency;
+    Fspmcfg->EnableFastVmode[0] = 0x0;
+    Fspmcfg->EnableFastVmode[1] = 0x0;
+    Fspmcfg->EnableFastVmode[2] = 0x0;
+    Fspmcfg->EnableFastVmode[3] = 0x0;
+    Fspmcfg->EnableFastVmode[4] = 0x0;
+    Fspmcfg->SaIpuEnable        = 0;
 
 #if FixedPcdGetBool (PcdWclSupport) == 1
     Fspmcfg->FastPkgCRampDisable[1]        = 1;

@@ -796,7 +796,7 @@ UpdateFspConfig (
   FspsConfig->UfsDeviceConnected[0]           = 0x1;
   #else
   FspsConfig->PchUnlockGpioPads               = 0x1;
-  FspsConfig->XdciEnable                      = 0x0;
+  FspsConfig->XdciEnable                      = 0x1;
 
   FspsConfig->SerialIoUartRxPinMuxPolicy[1]   = 0x1a488e;
   FspsConfig->SerialIoUartTxPinMuxPolicy[1]   = 0x1a488f;

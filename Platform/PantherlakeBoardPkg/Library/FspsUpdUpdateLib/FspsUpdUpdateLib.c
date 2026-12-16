@@ -804,24 +804,68 @@ UpdateFspConfig (
   FspsConfig->PchUnlockGpioPads               = 0x1;
   FspsConfig->XdciEnable                      = 0x1;
 
-  FspsConfig->SerialIoUartRxPinMuxPolicy[1]   = 0x1a488e;
-  FspsConfig->SerialIoUartTxPinMuxPolicy[1]   = 0x1a488f;
-  FspsConfig->PchSerialIoI2cSdaPinMux[2]      = 0x1a2884;
-  FspsConfig->PchSerialIoI2cSdaPinMux[3]      = 0x1a2886;
-  FspsConfig->PchSerialIoI2cSdaPinMux[4]      = 0x1a5012;
-  FspsConfig->PchSerialIoI2cSdaPinMux[5]      = 0x1b040d;
-  FspsConfig->PchSerialIoI2cSclPinMux[2]      = 0x1a2885;
-  FspsConfig->PchSerialIoI2cSclPinMux[3]      = 0x1a2887;
-  FspsConfig->PchSerialIoI2cSclPinMux[4]      = 0x1a5013;
-  FspsConfig->PchSerialIoI2cSclPinMux[5]      = 0x1b040c;
+  FspsConfig->SerialIoUartRxPinMuxPolicy[1]   = 0x1a488e; //H14
+  FspsConfig->SerialIoUartTxPinMuxPolicy[1]   = 0x1a488f; //H15
+  FspsConfig->SerialIoUartRxPinMuxPolicy[2]   = 0x1a4401; //F01
+  FspsConfig->SerialIoUartTxPinMuxPolicy[2]   = 0x1a4402; //F02
 
-  FspsConfig->SerialIoI3cSdaPinMux[1]         = 0x1a4895;
-  FspsConfig->SerialIoI3cSclPinMux[1]         = 0x1a4896;
+
+
+
+  FspsConfig->SerialIoI3cSdaPinMux[1]         = 0x1a4895; //H21
+  FspsConfig->SerialIoI3cSclPinMux[1]         = 0x1a4896; //H22
   FspsConfig->SerialIoI3cSclFbPinMux[1]       = 0;
-  FspsConfig->SerialIoLpssSpiClkPinMux[0]     = 0x1aa48b;
-  FspsConfig->SerialIoLpssSpiCsPinMux[0]      = 0x1aa491;
-  FspsConfig->SerialIoLpssSpiMosiPinMux[0]    = 0x1aa48c;
-  FspsConfig->SerialIoLpssSpiMisoPinMux[0]    = 0x1aa48d;
+  
+  //GSPI 0 :
+
+  // Group: GPP_E, Pad: xxgpp_e_11, Function: 5 - gspi0_clk
+  //#define GPIOV2_PTL_PCD_MUXING__XXGPP_E_11__GSPI0_CLK 
+  // Group: GPP_E, Pad: xxgpp_e_12, Function: 5 - gspi0_mosi
+  //#define GPIOV2_PTL_PCD_MUXING__XXGPP_E_12__GSPI0_MOSI 
+  FspsConfig->SerialIoLpssSpiClkPinMux[0]     = 0x1aa48b; //E11
+  FspsConfig->SerialIoLpssSpiCsPinMux[0]      = 0x1aa491; //E17
+  FspsConfig->SerialIoLpssSpiMosiPinMux[0]    = 0x1aa48c; //E12
+  FspsConfig->SerialIoLpssSpiMisoPinMux[0]    = 0x1aa48d; //E13
+
+  //GSPI 1 :
+
+  // Group: GPP_F, Pad: xxgpp_f_11, Function: 5 - gspi1_clk
+  //#define GPIOV2_PTL_PCD_MUXING__XXGPP_F_11__GSPI1_CLK
+  // FspsConfig->SerialIoLpssSpiClkPinMux[1]     = 0x1aa40b; //F11
+  // FspsConfig->SerialIoLpssSpiCsPinMux[1]      = 0x1aa411; //F17
+  // FspsConfig->SerialIoLpssSpiMosiPinMux[1]    = 0x1aa40c; //F12
+  // FspsConfig->SerialIoLpssSpiMisoPinMux[1]    = 0x1aa40d; //F13
+
+/*
+error with above settings:
+  GpioSpiInit
+  ASSERT c:\s\Intel\OneSiliconPkg\Fru\PtlPcd\Library\PtlPcdGpioNativeLib\PtlPcdGpioNativeLib.c(194): PinMux == 0
+  ASSERT c:\s\Intel\OneSiliconPkg\Fru\PtlPcd\Library\PtlPcdGpioNativeLib\PtlPcdGpioNativeLib.c(194): PinMux == 0
+
+Keep the GSPI0 settings and remove the four GSPI1 pin-mux overrides. 
+The hex values are valid pad encodings, but GSPI1 has a single route for each signal: CLK on F11, MOSI on F12, MISO on F13, and CS0 on F17, all native function 5. 
+When the PtlPcdGpioNativeLib.c:194 finds a fixed route, it requires PinMux == 0. Zero means use the fixed pad, not disable SPI1.
+
+The PeiPchPolicyUpdate.c:854 indexes CS as controller * 2 + chip_select, so [1] is SPI0 CS1, not SPI1 CS0. 
+Moving the nonzero value to [2] would still violate the fixed-route rule.
+*/
+  FspsConfig->SerialIoLpssSpiClkPinMux[1]  = 0;
+  FspsConfig->SerialIoLpssSpiMosiPinMux[1] = 0;
+  FspsConfig->SerialIoLpssSpiMisoPinMux[1] = 0; 
+  FspsConfig->SerialIoLpssSpiCsPinMux[2]   = 0; // GSPI1 CS0
+
+
+// Group: GPP_B, Pad: xxgpp_b_20, Function: 2 - a_i2c5_sda
+//#define GPIOV2_PTL_PCD_MUXING__XXGPP_B_20__A_I2C5_SDA                GPIOV2_PAD_SET_NATIVE_FUNCTION (GPIOV2_PTL_PCD_XXGPP_B_20, 2)
+//0x1a5014
+
+// Group: GPP_B, Pad: xxgpp_b_21, Function: 2 - a_i2c5_scl
+//#define GPIOV2_PTL_PCD_MUXING__XXGPP_B_21__A_I2C5_SCL                GPIOV2_PAD_SET_NATIVE_FUNCTION (GPIOV2_PTL_PCD_XXGPP_B_21, 2)
+//0x1a5015
+  FspsConfig->PchSerialIoI2cSdaPinMux[5]      = 0x1a5014;
+  FspsConfig->PchSerialIoI2cSclPinMux[5]      = 0x1a5015;
+
+
 
   FspsConfig->PchPmSlpAMinAssert              = 0x4;
   FspsConfig->TcssAuxOri = 0x1;

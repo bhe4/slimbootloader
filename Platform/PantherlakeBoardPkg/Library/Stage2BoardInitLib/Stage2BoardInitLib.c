@@ -281,6 +281,28 @@ ProgramSecuritySetting (
 }
 
 /**
+  UnSet SPI flash EISS and LE
+**/
+VOID
+UnProgramSecuritySetting (
+  VOID
+  )
+{
+  UINTN           SpiBaseAddress;
+  UINT8           Data8;
+
+  SpiBaseAddress = GetDeviceAddr (OsBootDeviceSpi, 0);
+  SpiBaseAddress = TO_MM_PCI_ADDRESS (SpiBaseAddress);
+
+  // Clear the BIOS Lock Enable and EISS bits
+  // When EISS (Enable InSMM.STS) is set, BIOS writes must meet the hardware's SMM requirements.
+  MmioAnd8 (SpiBaseAddress + R_SPI_BCR, (UINT8) ~(B_SPI_BCR_BLE | B_SPI_BCR_EISS));
+  // Read back the BIOS Control register to ensure the write has completed before proceeding
+  Data8 = MmioRead8 (SpiBaseAddress + R_SPI_BCR);
+  DEBUG ((DEBUG_INFO, "BIOS Control settings 0x%x\n", Data8));
+}
+
+/**
   Clear SMI sources
 
 **/
@@ -734,6 +756,7 @@ BoardInit (
     if ((GetBootMode() != BOOT_ON_FLASH_UPDATE) && (GetPayloadId() != 0)) {
       //ProgramSecuritySetting (); //WA - remove it to leave BiosLock disabled for FPT online whole flash update
     }
+    UnProgramSecuritySetting (); //WA - for FPT online whole flash update
 
     //
     // Enable decoding of I/O locations 62h and 66h to LPC
@@ -760,9 +783,10 @@ BoardInit (
       //ProgramSecuritySetting (); //WA - remove it to leave BiosLock disabled for FPT online whole flash update
 
       // Set SMI LOCK (SMI_LOCK)
-      DEBUG ((DEBUG_INFO, "Set SMI Lock\n"));
-      MmioOr8 (PCH_PWRM_BASE_ADDRESS + R_PMC_PWRM_GEN_PMCON_B, (UINT8)B_PMC_PWRM_GEN_PMCON_B_SMI_LOCK);
+      //DEBUG ((DEBUG_INFO, "Set SMI Lock\n"));
+      //MmioOr8 (PCH_PWRM_BASE_ADDRESS + R_PMC_PWRM_GEN_PMCON_B, (UINT8)B_PMC_PWRM_GEN_PMCON_B_SMI_LOCK);
     }
+    UnProgramSecuritySetting (); //WA - for FPT online whole flash update
     break;
   case EndOfFirmware:
     //

@@ -438,7 +438,7 @@ UpdateFspConfig (
     PrIndex = 0;
     Status = SpiGetRegionAddress (FlashRegionBios, &BaseAddress, &TotalSize);
     if (!EFI_ERROR (Status)) {
-      BiosProtected = TRUE;
+      BiosProtected = FALSE; //workaround - for FPT -f to update whole flash
       Status = GetComponentInfo (FLASH_MAP_SIG_UEFIVARIABLE, &Address, &VarSize);
       if (!EFI_ERROR (Status)) {
         //
@@ -446,13 +446,13 @@ UpdateFspConfig (
         //
         Address -= ((UINT32)(~TotalSize) + 1);
 
-        FspsConfig->PchWriteProtectionEnable[PrIndex] = TRUE;
+        FspsConfig->PchWriteProtectionEnable[PrIndex] = FALSE;
         FspsConfig->PchReadProtectionEnable[PrIndex]  = FALSE;
         FspsConfig->PchProtectedRangeBase[PrIndex]    = (UINT16) (BaseAddress >> 12);
         FspsConfig->PchProtectedRangeLimit[PrIndex]   = (UINT16) ((BaseAddress + Address - 1) >> 12);
         PrIndex++;
 
-        FspsConfig->PchWriteProtectionEnable[PrIndex] = TRUE;
+        FspsConfig->PchWriteProtectionEnable[PrIndex] = FALSE;
         FspsConfig->PchReadProtectionEnable[PrIndex]  = FALSE;
         FspsConfig->PchProtectedRangeBase[PrIndex]    = (UINT16) ((BaseAddress + Address + VarSize) >> 12);
         FspsConfig->PchProtectedRangeLimit[PrIndex]   = (UINT16) ((BaseAddress + TotalSize - 1) >> 12);
@@ -461,7 +461,7 @@ UpdateFspConfig (
         //
         // Protect the whole BIOS region
         //
-        FspsConfig->PchWriteProtectionEnable[PrIndex] = TRUE;
+        FspsConfig->PchWriteProtectionEnable[PrIndex] = FALSE;
         FspsConfig->PchReadProtectionEnable[PrIndex]  = FALSE;
         FspsConfig->PchProtectedRangeBase[PrIndex]    = (UINT16) (BaseAddress >> 12);
         FspsConfig->PchProtectedRangeLimit[PrIndex]   = (UINT16) ((BaseAddress + TotalSize - 1) >> 12);

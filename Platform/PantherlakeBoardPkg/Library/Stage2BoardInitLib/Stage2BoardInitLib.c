@@ -732,7 +732,7 @@ BoardInit (
       }
     }
     if ((GetBootMode() != BOOT_ON_FLASH_UPDATE) && (GetPayloadId() != 0)) {
-      ProgramSecuritySetting ();
+      //ProgramSecuritySetting (); //WA - remove it to leave BiosLock disabled for FPT online whole flash update
     }
 
     //
@@ -757,7 +757,7 @@ BoardInit (
     break;
   case ReadyToBoot:
     if (!PcdGetBool(PcdEnableSetup) && (GetBootMode() != BOOT_ON_FLASH_UPDATE) && (GetPayloadId() == 0)) {
-      ProgramSecuritySetting ();
+      //ProgramSecuritySetting (); //WA - remove it to leave BiosLock disabled for FPT online whole flash update
 
       // Set SMI LOCK (SMI_LOCK)
       DEBUG ((DEBUG_INFO, "Set SMI Lock\n"));

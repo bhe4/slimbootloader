@@ -745,6 +745,15 @@ BoardInit (
     // Enable EC's ACPI mode to control power to motherboard during Sleep (S3)
     //
     IoWrite16 (EC_C_PORT, EC_C_ACPI_ENABLE);
+
+    // Drive GPP_S6 high to signal completion of SBL board initialization.
+    Status = SetTx (GPIOV2_PTL_PCD_XXGPP_S_6, GpioV2StateHigh);
+    if (EFI_ERROR (Status)) {
+      DEBUG ((DEBUG_ERROR, "Failed to drive GPP_S6 high: %r\n", Status));
+    }else{
+      DEBUG ((DEBUG_INFO, "[S6] SBL boot successfully.\n"));
+    }
+
     break;
   case ReadyToBoot:
     if (!PcdGetBool(PcdEnableSetup) && (GetBootMode() != BOOT_ON_FLASH_UPDATE) && (GetPayloadId() == 0)) {

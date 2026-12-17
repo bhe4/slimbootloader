@@ -67,6 +67,8 @@
   Bert/Bert.aslc
   SndwSsdt/SndwDevTopologySt04Ssdt.asl
   Dtpr/Dtpr.aslc
+  Ssdt/spi0_0.asl
+  Ssdt/spi1_0.asl
 
 [FixedPcd]
    gPlatformPantherLakeTokenSpaceGuid.PcdWclSupport
